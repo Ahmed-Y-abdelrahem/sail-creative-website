@@ -85,7 +85,7 @@ function Column({ c, progress, desktop, index }) {
   const y = useTransform(
     progress,
     [0, 1],
-    [0, desktop ? c.speed * 0.25 : c.speed * 0.12]
+    [0, desktop ? c.speed * 0.08 : c.speed * 0.04]
   );
 
   const visibility =
@@ -118,7 +118,7 @@ function Column({ c, progress, desktop, index }) {
             width={img.w}
             height={img.h}
             sizes="(min-width:1024px) 17vw, 34vw"
-            className="aspect-square w-full rounded-sm object-contain transition-transform duration-[1400ms] ease-[var(--ease)] hover:scale-[1.04]"
+            className="aspect-square w-full rounded-sm object-contain"
           />
         </TransitionLink>
       ))}
@@ -148,7 +148,7 @@ export default function MarketingWall() {
         className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_50%,rgba(255,106,31,0.16),transparent_60%)]"
       />
 
-      <div className="order-2 flex h-[clamp(16rem,45vw,34rem)] justify-center gap-2.5 overflow-auto px-[var(--pad)] lg:ps-0">
+      <div className="order-2 flex items-start justify-center gap-2.5 py-8 px-[var(--pad)] lg:ps-0">
         {columns.map((c, i) => (
           <Column
             key={i}

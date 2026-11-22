@@ -14,41 +14,33 @@ import {
 import TransitionLink from "@/components/layout/TransitionLink";
 import { ArrowLink } from "@/components/ui/Button";
 import { useLocale } from "@/components/shared/LocaleProvider";
-import { useDesktop } from "@/hooks/useMediaQuery";
+import { campaignGallery } from "@/data/media";
 import { pad2, clamp } from "@/lib/utils";
 
 /* PROJECT MEDIA */
 
-function WorldMedia({ project, sizes, eager }) {
+function WorldMedia({ project, eager }) {
   const { x, isRTL } = useLocale();
 
   const loading = eager ? "eager" : "lazy";
   const projectName = x(project.name);
 
-  if (project.layout === "strips") {
-    const strips =
-      project.media.find(
-        (media) => media.type === "strips"
-      )?.imgs || [];
+  const designs = campaignGallery(project.slug);
 
+  if (designs.length) {
     return (
-      <div className="absolute inset-0 grid grid-cols-2 grid-rows-2 gap-2.5 sm:grid-cols-4 sm:grid-rows-1">
-        {strips.map((strip, index) => (
-          <div
-            key={`${strip.src}-${index}`}
-            className="relative overflow-hidden"
-          >
+      <div className="absolute inset-0 mx-auto grid max-w-7xl grid-cols-2 grid-rows-2 gap-2.5 sm:grid-cols-4 sm:grid-rows-1">
+        {designs.map((design, index) => (
+          <div key={design.src} className="relative min-h-0 min-w-0 overflow-hidden rounded-sm bg-white/5">
             <Image
-              src={strip.src}
-              alt={
-                isRTL
-                  ? `صورة ${index + 1} من أعمال مشروع ${projectName}`
-                  : `${projectName} project work, image ${index + 1}`
-              }
+              src={design.src}
+              alt={isRTL
+                ? `تصميم من أعمال ${projectName}، الصورة ${index + 1}`
+                : `${projectName} design, image ${index + 1}`}
               fill
-              sizes="(min-width:1024px) 31vw, (min-width:640px) 25vw, 47vw"
+              sizes="(min-width:1400px) 320px, (min-width:640px) 24vw, 46vw"
               loading={loading}
-              className="rounded-sm object-contain"
+              className="object-contain"
             />
           </div>
         ))}
@@ -56,19 +48,17 @@ function WorldMedia({ project, sizes, eager }) {
     );
   }
 
-  const coverDescription = project.slug === "tawlead"
-    ? (isRTL ? "هوية توليد على الشعار والبطاقات وشاشة الهاتف واللوحة الإعلانية" : "Tawlead identity across its logo, cards, phone screen and billboard")
-    : (isRTL ? `صورة من أعمال مشروع ${projectName} لدى سيل` : `${projectName} creative project by SAIL`);
-
   return (
-    <Image
-      src={project.cover.src}
-      alt={coverDescription}
-      fill
-      sizes={sizes}
-      loading={loading}
-      className="object-contain"
-    />
+    <div className="absolute inset-0 mx-auto w-full" style={{ maxWidth: Math.floor(project.cover.w / 2) }}>
+      <Image
+        src={project.cover.src}
+        alt={isRTL ? `لوحة الهوية البصرية لمشروع ${projectName}` : `${projectName} visual identity board`}
+        fill
+        sizes={`(min-width:840px) ${Math.floor(project.cover.w / 2)}px, 94vw`}
+        loading={loading}
+        className="object-contain"
+      />
+    </div>
   );
 }
 
@@ -79,7 +69,6 @@ function World({
   i,
   n,
   progress,
-  desktop,
   active,
   near,
   reducedMotion,
@@ -102,41 +91,12 @@ function World({
     (r) => `inset(${r}% 0 0 0)`
   );
 
-  const open = useTransform(local, (l) =>
-    clamp((l - 0.05) / 0.7, 0, 1)
-  );
-
-  const windowClip = useTransform(open, (o) => {
-    if (!desktop || reducedMotion) {
-      return "inset(0% 0% 0% 0%)";
-    }
-
-    const top = 22 * (1 - o);
-    const bottom = 20 * (1 - o);
-    const start = 44 * (1 - o);
-    const end = 5 * (1 - o);
-
-    return `inset(${top}% ${end}% ${bottom}% ${start}%)`;
-  });
-
-  const imgScale = useTransform(
-    open,
-    [0, 1],
-    reducedMotion ? [1, 1] : [1.25, 1]
-  );
-
   const nameY = useTransform(
     local,
     [-0.3, 0.5, 1],
     reducedMotion
       ? ["0%", "0%", "0%"]
       : ["14%", "0%", "-6%"]
-  );
-
-  const scrimOpacity = useTransform(
-    open,
-    [0, 1],
-    [0, 0.14]
   );
 
   return (
@@ -179,36 +139,7 @@ function World({
             )}`}
             className="absolute inset-0 block"
           >
-            <motion.div
-              className="absolute inset-0 overflow-hidden"
-              style={{ clipPath: windowClip }}
-            >
-              <motion.div
-                className="absolute inset-0"
-                style={{
-                  scale:
-                    desktop && !reducedMotion
-                      ? imgScale
-                      : 1,
-                }}
-              >
-                <WorldMedia
-                  project={project}
-                  sizes="(min-width:1024px) 125vw, 94vw"
-                  eager={near}
-                />
-              </motion.div>
-
-              <motion.div
-                className="absolute inset-0"
-                style={{
-                  opacity: desktop
-                    ? scrimOpacity
-                    : 0,
-                  background: `linear-gradient(90deg, ${project.brand.bg}, transparent 70%)`,
-                }}
-              />
-            </motion.div>
+            <WorldMedia project={project} eager={near} />
           </TransitionLink>
         </div>
 
@@ -271,7 +202,6 @@ function World({
 
 export default function SelectedWork({ projects }) {
   const { t } = useLocale();
-  const desktop = useDesktop();
   const reducedMotion = useReducedMotion();
 
   const n = projects.length;
@@ -321,7 +251,6 @@ export default function SelectedWork({ projects }) {
             i={index}
             n={n}
             progress={scrollYProgress}
-            desktop={desktop}
             active={active === index}
             near={
               Math.abs(active - index) <= 1
