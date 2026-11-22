@@ -68,10 +68,10 @@ const portfolio = [
   },
   {
     slug: "shavery",
-    name: t("Shavery & Co.", "Shavery & Co."),
+    name: t("Shavery & Co.", "شيفري آند كو"),
     client: t(
       "Shavery & Co. Luxury Salon",
-      "صالون Shavery & Co. الفاخر"
+      "صالون شيفري آند كو الفاخر"
     ),
     categories: ["branding", "marketing", "media"],
     layout: "board",
@@ -117,7 +117,7 @@ const portfolio = [
   },
   {
     slug: "fayya",
-    name: t("Fayya", "فيه"),
+    name: t("Fayya", "فيّا"),
     client: t(
       "Fayya Beauty Salon & Spa",
       "صالون وسبا فيّا للتجميل"

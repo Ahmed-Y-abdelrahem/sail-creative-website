@@ -204,8 +204,8 @@ export function CampaignBlock({ block, name }) {
 
 export function FilmBlock({ block }) {
   return (
-    <div>
-      <div className="grid gap-3">
+    <div className="min-w-0">
+      <div className="grid grid-cols-1 gap-3">
         <FilmStrip
           images={[
             block.rows[0],

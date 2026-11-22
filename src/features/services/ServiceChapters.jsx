@@ -532,7 +532,7 @@ function ServicesHero() {
           />
 
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
-            SAIL Creative Solutions
+            {t("hero.kicker")}
           </span>
         </div>
 

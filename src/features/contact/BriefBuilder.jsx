@@ -605,7 +605,7 @@ export default function BriefBuilder() {
 
                 <div>
                   <p className="text-sm font-semibold text-white">
-                    SAIL Creative Solutions
+                    {t("hero.kicker")}
                   </p>
 
                   <p className="mt-0.5 text-xs text-white/60">

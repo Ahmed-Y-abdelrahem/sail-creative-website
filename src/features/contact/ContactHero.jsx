@@ -223,7 +223,7 @@ export default function ContactHero({ children }) {
             <span className="h-1.5 w-1.5 rounded-full bg-[#FF6A1F]" />
 
             <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/60">
-              SAIL Creative Solutions
+              {t("hero.kicker")}
             </span>
           </div>
 

@@ -190,7 +190,7 @@ export default function Footer({ locale }) {
                   tracking-[0.16em] text-white/55
                 "
               >
-                SAIL Creative Solutions
+                {L("hero.kicker")}
               </span>
             </div>
 

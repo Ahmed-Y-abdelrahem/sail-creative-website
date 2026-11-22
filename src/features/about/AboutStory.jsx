@@ -143,7 +143,7 @@ function AboutHero() {
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6A1F]" />
 
           <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-white/55">
-            SAIL Creative Solutions
+            {t("hero.kicker")}
           </span>
         </div>
 
@@ -210,21 +210,21 @@ const philosophyContent = {
       {
         number: "01",
         title: "نفهم أولًا",
-        en: "Understand",
+        label: "فهم المشروع",
         description:
           "ندرس أهداف المشروع والجمهور والتحديات قبل اختيار الحل المناسب.",
       },
       {
         number: "02",
         title: "نبتكر بوضوح",
-        en: "Create",
+        label: "التفكير الإبداعي",
         description:
           "نحوّل الرؤية إلى أفكار وتجارب إبداعية تخدم هوية العلامة التجارية.",
       },
       {
         number: "03",
         title: "ننفذ ونطوّر",
-        en: "Build & Grow",
+        label: "التنفيذ والنمو",
         description:
           "نجمع بين البرمجة والتسويق والإنتاج الإعلامي لتنفيذ حلول قابلة للتطوير.",
       },
@@ -293,7 +293,7 @@ function PhilosophySection() {
             className="lg:col-span-7"
           >
             <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.15em] text-[#FF8A4A]">
-              SAIL / Our Philosophy
+              {isRTL ? "سيل / فلسفتنا" : "SAIL / Our Philosophy"}
             </p>
 
             <h2
@@ -367,10 +367,9 @@ function PhilosophySection() {
                 </h3>
 
                 <p
-                  dir="ltr"
                   className="mt-2 text-start text-[10px] uppercase tracking-[0.12em] text-[#69B6B4]"
                 >
-                  {pillar.en}
+                  {pillar.label}
                 </p>
 
                 <p className="mt-5 max-w-sm text-sm leading-[1.9] text-white/60">
@@ -606,7 +605,7 @@ const todayContent = {
 };
 
 function TodaySection() {
-  const { isRTL } = useLocale();
+  const { t, isRTL } = useLocale();
 
   const data = isRTL
     ? todayContent.ar
@@ -632,7 +631,7 @@ function TodaySection() {
             className="lg:col-span-6"
           >
             <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0A8A86]">
-              SAIL Creative Solutions
+              {t("hero.kicker")}
             </p>
 
             <h2
@@ -714,10 +713,9 @@ function TodaySection() {
           </p>
 
           <span
-            dir="ltr"
             className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#0A8A86]"
           >
-            SAIL / Built to Grow
+            {isRTL ? "سيل / حلول تدعم النمو" : "SAIL / Built to Grow"}
           </span>
         </motion.div>
       </div>

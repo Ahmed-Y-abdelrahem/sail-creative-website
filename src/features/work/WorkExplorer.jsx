@@ -108,7 +108,7 @@ function WorkHero({
       <div className="relative z-10 flex flex-1 flex-col justify-center py-6">
         <p className="mb-6 flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.16em] text-white/55">
           <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FF6A1F]" />
-          <span dir="ltr">SAIL CREATIVE SOLUTIONS</span>
+          <span>{t("hero.kicker")}</span>
         </p>
 
         <h1

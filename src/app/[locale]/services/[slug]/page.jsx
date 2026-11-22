@@ -216,7 +216,7 @@ export default async function ServiceDetailsPage({ params }) {
                 className="h-2 w-2 rounded-full"
                 style={{ background: service.theme.accent }}
               />
-              SAIL Creative Solutions
+              {isArabic ? "سيل للحلول الإبداعية" : "SAIL Creative Solutions"}
             </div>
 
             <h1

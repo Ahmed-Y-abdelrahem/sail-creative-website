@@ -314,7 +314,7 @@ export default function PartnersField({
             <span className="h-px w-7 bg-[#FF6A1F]/60" />
 
             <span className="text-xs font-medium uppercase tracking-[0.15em] text-white/40">
-              SAIL Creative Solutions
+              {t("hero.kicker")}
             </span>
           </div>
         </motion.div>

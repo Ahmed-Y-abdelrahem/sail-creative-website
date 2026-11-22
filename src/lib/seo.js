@@ -1,5 +1,6 @@
 
 import { localePath, tx } from "./i18n";
+import { t } from "@/data/dictionary";
 import { site } from "@/data/site";
 
 const rawSiteUrl =
@@ -20,9 +21,10 @@ function absoluteUrl(path = "/") {
   return `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
-function cleanTitle(title) {
+function cleanTitle(title, locale) {
+  const siteName = t(locale, "hero.kicker");
   if (!title) {
-    return `${SITE_NAME}`;
+    return siteName;
   }
 
   const value = String(title).trim();
@@ -34,7 +36,7 @@ function cleanTitle(title) {
     return value;
   }
 
-  return `${value} | ${SITE_NAME}`;
+  return `${value} | ${siteName}`;
 }
 
 export function buildMetadata({
@@ -46,7 +48,7 @@ export function buildMetadata({
   type = "website",
 }) {
   const pageUrl = absoluteUrl(localePath(locale, path));
-  const fullTitle = cleanTitle(title);
+  const fullTitle = cleanTitle(title, locale);
   const imageUrl = absoluteUrl(image);
 
   const languageAlternates = {

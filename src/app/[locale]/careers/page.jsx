@@ -391,7 +391,7 @@ export default function CareersPage() {
         <div className="mx-auto grid max-w-[1440px] gap-12 lg:grid-cols-[0.75fr_1.25fr]">
           <div>
             <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#FF985F]">
-              SAIL / APPLY
+              {isRTL ? "سيل / التقديم" : "SAIL / APPLY"}
             </span>
 
             <h2 className="display mt-5 section-heading leading-[1.15]">

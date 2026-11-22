@@ -17,28 +17,28 @@ const content = {
       {
         number: "01",
         title: "البرمجة والتطوير",
-        english: "Software Development",
+        label: "حلول برمجية",
         description:
           "تطوير المواقع الإلكترونية، وتطبيقات الويب، والأنظمة البرمجية المصممة لخدمة أهداف الأعمال.",
       },
       {
         number: "02",
         title: "التسويق الرقمي",
-        english: "Digital Marketing",
+        label: "الحملات والأداء",
         description:
           "استراتيجيات التسويق، وإدارة الحملات الإعلانية، وتحسين الظهور في محركات البحث، وتحليل الأداء.",
       },
       {
         number: "03",
         title: "الإنتاج الإعلامي",
-        english: "Media Production",
+        label: "التصوير والمحتوى",
         description:
           "إنتاج الفيديو، والتصوير الاحترافي، والمحتوى الإبداعي الذي يعبّر عن العلامات التجارية.",
       },
       {
         number: "04",
         title: "الهوية والحلول الإبداعية",
-        english: "Branding & Creative",
+        label: "تصميم العلامات",
         description:
           "تصميم الهويات البصرية، وتطوير الرسائل الإبداعية، وصناعة تجارب متناسقة للعلامات التجارية.",
       },
@@ -57,28 +57,28 @@ const content = {
       {
         number: "01",
         title: "Software Development",
-        english: "Technology & Engineering",
+        label: "Technology & Engineering",
         description:
           "Websites, web applications, and tailored software solutions built around real business needs.",
       },
       {
         number: "02",
         title: "Digital Marketing",
-        english: "Performance & Growth",
+        label: "Performance & Growth",
         description:
           "Marketing strategies, paid campaigns, search optimization, and data-driven performance.",
       },
       {
         number: "03",
         title: "Media Production",
-        english: "Content & Storytelling",
+        label: "Content & Storytelling",
         description:
           "Video production, professional photography, and compelling branded content.",
       },
       {
         number: "04",
         title: "Branding & Creative",
-        english: "Identity & Design",
+        label: "Identity & Design",
         description:
           "Visual identities, creative direction, and consistent brand experiences.",
       },
@@ -404,9 +404,8 @@ export default function OriginSection() {
                     tracking-[0.08em]
                     text-[#0A8A86]
                   "
-                  dir="ltr"
                 >
-                  {service.english}
+                  {service.label}
                 </p>
               </div>
 
