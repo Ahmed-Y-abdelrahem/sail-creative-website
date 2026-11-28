@@ -3,159 +3,7 @@
 
 import { useState } from "react";
 import { useLocale } from "@/components/shared/LocaleProvider";
-const HR_EMAIL = "hr@sail-ksa.com";
-
-const content = {
-  ar: {
-    eyebrow: "انضم إلى فريق سيل",
-    title: "اصنع مستقبلك معنا.",
-    description:
-      "كل فكرة عظيمة تبدأ بشخص شغوف. سواء كنت تبحث عن وظيفة أو تدريب عملي، يسعدنا أن نتعرّف عليك وعلى مهاراتك.",
-
-    career: "الوظائف",
-    internship: "التدريب",
-
-    careerDescription:
-      "هل تطمح إلى تطوير مسارك المهني والمشاركة في مشاريع إبداعية؟ شاركنا خبراتك وأعمالك.",
-
-    internshipDescription:
-      "هل أنت في بداية مسيرتك المهنية؟ شاركنا اهتماماتك ومهاراتك لنتعرف عليك.",
-
-    fieldsTitle: "مجالات التقديم",
-    fieldsDescription:
-      "هذه المجالات متاحة للتقديم العام، ولا تعني بالضرورة وجود شواغر وظيفية حاليًا في جميع التخصصات.",
-
-    areas: [
-      "التسويق الرقمي والإعلانات",
-      "التصميم الجرافيكي والهوية البصرية",
-      "صناعة المحتوى ووسائل التواصل الاجتماعي",
-      "التصوير والإنتاج المرئي",
-      "تنظيم وإدارة الفعاليات",
-      "تطوير المواقع والبرمجيات",
-      "إدارة المشاريع وخدمة العملاء",
-      "مجال آخر",
-    ],
-
-    formTitle: "عرّفنا بنفسك.",
-    formDescription:
-      "أكمل بياناتك لتجهيز طلب التقديم وإرساله بالبريد الإلكتروني إلى فريق الموارد البشرية.",
-
-    name: "الاسم الكامل",
-    email: "البريد الإلكتروني",
-    phone: "رقم الجوال",
-    area: "المجال المهني",
-    choose: "اختر المجال",
-
-    portfolio: "رابط السيرة الذاتية أو معرض الأعمال",
-    portfolioHint:
-      "يمكنك إضافة رابط من Google Drive أو LinkedIn أو Behance. يُرجى التأكد من إتاحة الرابط للمشاهدة.",
-
-    about: "حدّثنا عن نفسك",
-    aboutPlaceholder:
-      "أخبرنا عن خبراتك ومهاراتك واهتماماتك، ولماذا ترغب في الانضمام إلى فريق سيل...",
-
-    prepare: "تجهيز طلب التقديم",
-    preview: "رسالة التقديم جاهزة",
-    copy: "نسخ الرسالة",
-    copied: "تم نسخ الرسالة",
-    copyFailed:
-      "تعذّر نسخ الرسالة. يُرجى تحديد النص ونسخه يدويًا.",
-
-    openEmail: "فتح رسالة التقديم في البريد",
-    emailNote:
-      "تُفتح الرسالة جاهزة في تطبيق البريد. اضغط على «إرسال» هناك، أو انسخ الرسالة وأرسلها إلى",
-
-    required:
-      "يُرجى إدخال الاسم والبريد الإلكتروني ورقم الجوال واختيار المجال المهني.",
-
-    emailError:
-      "يُرجى إدخال عنوان بريد إلكتروني صحيح.",
-
-    note:
-      "التقديم العام لا يُعد إعلانًا عن وظيفة شاغرة أو ضمانًا للقبول. تتواصل الشركة مع المتقدمين وفقًا لاحتياجاتها.",
-
-    typeLabel: "نوع التقديم",
-    messageHeading:
-      "طلب انضمام جديد إلى سيل للحلول الإبداعية",
-
-    footer: "فصلك المهني القادم يبدأ هنا.",
-  },
-
-  en: {
-    eyebrow: "JOIN SAIL CREATIVE SOLUTIONS",
-    title: "Build what comes next.",
-    description:
-      "Great ideas start with passionate people. Whether you're looking for a career opportunity or practical training, we'd love to learn about you.",
-
-    career: "Careers",
-    internship: "Internships",
-
-    careerDescription:
-      "Looking to grow your career and contribute to creative projects? Share your experience and work with us.",
-
-    internshipDescription:
-      "Just starting your journey? Tell us about your interests and skills.",
-
-    fieldsTitle: "Areas of interest",
-    fieldsDescription:
-      "These are general application areas and do not indicate currently available vacancies.",
-
-    areas: [
-      "Digital Marketing & Advertising",
-      "Graphic Design & Branding",
-      "Content & Social Media",
-      "Photography & Video Production",
-      "Event Management",
-      "Web & Software Development",
-      "Project Management & Client Services",
-      "Other",
-    ],
-
-    formTitle: "Tell us about yourself.",
-    formDescription:
-      "Complete the form to prepare an email application for SAIL’s HR team.",
-
-    name: "Full name",
-    email: "Email address",
-    phone: "Mobile number",
-    area: "Professional field",
-    choose: "Choose a field",
-
-    portfolio: "CV or portfolio link",
-    portfolioHint:
-      "You can share a Google Drive, LinkedIn or Behance link. Make sure it is accessible.",
-
-    about: "Tell us about yourself",
-    aboutPlaceholder:
-      "Your experience, skills, interests and why you'd like to join SAIL...",
-
-    prepare: "Prepare application",
-    preview: "Your message is ready",
-    copy: "Copy message",
-    copied: "Message copied",
-    copyFailed:
-      "Copy failed. Please select and copy the message manually.",
-
-    openEmail: "Open application email",
-    emailNote:
-      "A draft opens in your email app. Press Send there, or copy the message and email it to",
-
-    required:
-      "Please enter your name, email, phone number and field.",
-
-    emailError:
-      "Please enter a valid email address.",
-
-    note:
-      "General applications do not represent advertised vacancies or guarantee acceptance. Applicants may be contacted based on business needs.",
-
-    typeLabel: "Application type",
-    messageHeading:
-      "New application to SAIL Creative Solutions",
-
-    footer: "Your next chapter starts here.",
-  },
-};
+import { careersContent } from "@/lib/careers-content";
 
 const initialForm = {
   name: "",
@@ -189,94 +37,80 @@ const inputClass =
 
 export default function CareersPage() {
   const { isRTL } = useLocale();
-  const c = isRTL ? content.ar : content.en;
+  const locale = isRTL ? "ar" : "en";
+  return <CareersForm key={locale} locale={locale} />;
+}
 
+function CareersForm({ locale }) {
+  const isRTL = locale === "ar";
+  const c = careersContent[locale];
   const [type, setType] = useState("career");
   const [form, setForm] = useState(initialForm);
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
-  const [copyStatus, setCopyStatus] = useState("");
+  const [sending, setSending] = useState(false);
 
   const update = (key, value) => {
-    setForm((current) => ({
-      ...current,
-      [key]: value,
-    }));
-
+    setForm((current) => ({ ...current, [key]: value }));
     setMessage("");
     setError("");
-    setCopyStatus("");
   };
 
   const changeType = (value) => {
     setType(value);
     setMessage("");
     setError("");
-    setCopyStatus("");
   };
 
-  const prepareApplication = (event) => {
+  const submitApplication = async (event) => {
     event.preventDefault();
-
-    if (
-      !form.name.trim() ||
-      !form.email.trim() ||
-      !form.phone.trim() ||
-      !form.area
-    ) {
+    if (sending) return;
+    if (!form.name.trim() || !form.phone.trim() || !form.email.trim() || !form.area) {
       setError(c.required);
       return;
     }
-
-    if (
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(
-        form.email.trim()
-      )
-    ) {
-      setError(c.emailError);
-      return;
-    }
-
-    const selectedArea = c.areas[Number(form.area)];
-
-    const lines = [
-      c.messageHeading,
-      "",
-      `${c.typeLabel}: ${
-        type === "career" ? c.career : c.internship
-      }`,
-      `${c.name}: ${form.name.trim()}`,
-      `${c.email}: ${form.email.trim()}`,
-      `${c.phone}: ${form.phone.trim()}`,
-      `${c.area}: ${selectedArea}`,
-    ];
-
-    if (form.portfolio.trim()) {
-      lines.push(
-        `${c.portfolio}: ${form.portfolio.trim()}`
-      );
-    }
-
-    if (form.about.trim()) {
-      lines.push(
-        `${c.about}: ${form.about.trim()}`
-      );
-    }
-
-    setMessage(lines.join("\n"));
+    setSending(true);
+    setMessage("");
     setError("");
-    setCopyStatus("");
-  };
 
-  const emailSubject = `${c.messageHeading} — ${type === "career" ? c.career : c.internship}`;
-  const emailLink = `mailto:${HR_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(message.replace(/\n/g, "\r\n"))}`;
-
-  const copyApplication = async () => {
     try {
-      await navigator.clipboard.writeText(message);
-      setCopyStatus("success");
+      const payload = new FormData();
+      payload.set("access_key", "1125f56c-6518-4059-9370-5a836ec57b13");
+      payload.set("subject", `${c.messageHeading} — ${c[type]}`);
+      payload.set("from_name", "SAIL Creative Solutions");
+      payload.set("name", form.name.trim());
+      payload.set("email", form.email.trim());
+      payload.set("message", [
+        `${c.typeLabel}: ${c[type]}`,
+        `${c.phone}: ${form.phone.trim()}`,
+        `${c.area}: ${c.areas[Number(form.area)]}`,
+        form.portfolio.trim() && `${c.portfolio}: ${form.portfolio.trim()}`,
+        form.about.trim() && `${c.about}: ${form.about.trim()}`,
+      ].filter(Boolean).join("\n"));
+
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: payload,
+        signal: AbortSignal.timeout(15000),
+      });
+      if (response.status === 429) {
+        setError(c.rateLimited);
+        return;
+      }
+
+      const result = await response.json();
+      if (!response.ok || result.success !== true) {
+        setError(c.submitError);
+        return;
+      }
+
+      setForm(initialForm);
+      setMessage(c.submitted);
     } catch {
-      setCopyStatus("error");
+      setError(c.submitError);
+    } finally {
+      setSending(false);
     }
   };
 
@@ -331,6 +165,7 @@ export default function CareersPage() {
               <button
                 key={item.id}
                 type="button"
+                disabled={sending}
                 onClick={() => changeType(item.id)}
                 aria-pressed={type === item.id}
                 className={`min-h-[150px] rounded-2xl border p-6 text-start transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A1F] ${
@@ -412,144 +247,149 @@ export default function CareersPage() {
 
           <div className="rounded-2xl border border-white/10 bg-[#172837] p-5 sm:p-8">
             <form
-              onSubmit={prepareApplication}
+              onSubmit={submitApplication}
               className="space-y-5"
             >
-              <fieldset>
-                <legend className="mb-3 text-sm font-medium">
-                  {c.typeLabel}
-                </legend>
+              <fieldset disabled={sending} className="space-y-5">
+                <fieldset>
+                  <legend className="mb-3 text-sm font-medium">
+                    {c.typeLabel}
+                  </legend>
 
-                <div className="flex flex-wrap gap-3">
-                  {[
-                    ["career", c.career],
-                    ["internship", c.internship],
-                  ].map(([value, label]) => (
-                    <label
-                      key={value}
-                      className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm ${
-                        type === value
-                          ? "border-[#FF6A1F] bg-[#FF6A1F]/10"
-                          : "border-white/20"
-                      }`}
+                  <div className="flex flex-wrap gap-3">
+                    {[
+                      ["career", c.career],
+                      ["internship", c.internship],
+                    ].map(([value, label]) => (
+                      <label
+                        key={value}
+                        className={`flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 py-2 text-sm ${
+                          type === value
+                            ? "border-[#FF6A1F] bg-[#FF6A1F]/10"
+                            : "border-white/20"
+                        }`}
+                      >
+                        <input
+                          type="radio"
+                          name="application-type"
+                          value={value}
+                          checked={type === value}
+                          onChange={() => changeType(value)}
+                          className="accent-[#FF6A1F]"
+                        />
+
+                        {label}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+
+                <div className="grid gap-5 sm:grid-cols-2">
+                  <Field label={c.name}>
+                    <input
+                      className={inputClass}
+                      required
+                      maxLength={150}
+                      autoComplete="name"
+                      value={form.name}
+                      onChange={(event) =>
+                        update("name", event.target.value)
+                      }
+                    />
+                  </Field>
+
+                  <Field label={c.email}>
+                    <input
+                      className={inputClass}
+                      required
+                      type="email"
+                      maxLength={200}
+                      autoComplete="email"
+                      dir="ltr"
+                      value={form.email}
+                      onChange={(event) =>
+                        update("email", event.target.value)
+                      }
+                    />
+                  </Field>
+
+                  <Field label={c.phone}>
+                    <input
+                      className={inputClass}
+                      required
+                      type="tel"
+                      maxLength={50}
+                      autoComplete="tel"
+                      dir="ltr"
+                      value={form.phone}
+                      onChange={(event) =>
+                        update("phone", event.target.value)
+                      }
+                    />
+                  </Field>
+
+                  <Field label={c.area}>
+                    <select
+                      className={inputClass}
+                      required
+                      value={form.area}
+                      onChange={(event) =>
+                        update("area", event.target.value)
+                      }
                     >
-                      <input
-                        type="radio"
-                        name="application-type"
-                        value={value}
-                        checked={type === value}
-                        onChange={() => changeType(value)}
-                        className="accent-[#FF6A1F]"
-                      />
-
-                      {label}
-                    </label>
-                  ))}
-                </div>
-              </fieldset>
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                <Field label={c.name}>
-                  <input
-                    className={inputClass}
-                    required
-                    maxLength={150}
-                    autoComplete="name"
-                    value={form.name}
-                    onChange={(event) =>
-                      update("name", event.target.value)
-                    }
-                  />
-                </Field>
-
-                <Field label={c.email}>
-                  <input
-                    className={inputClass}
-                    required
-                    type="email"
-                    maxLength={200}
-                    autoComplete="email"
-                    dir="ltr"
-                    value={form.email}
-                    onChange={(event) =>
-                      update("email", event.target.value)
-                    }
-                  />
-                </Field>
-
-                <Field label={c.phone}>
-                  <input
-                    className={inputClass}
-                    required
-                    type="tel"
-                    maxLength={50}
-                    autoComplete="tel"
-                    dir="ltr"
-                    value={form.phone}
-                    onChange={(event) =>
-                      update("phone", event.target.value)
-                    }
-                  />
-                </Field>
-
-                <Field label={c.area}>
-                  <select
-                    className={inputClass}
-                    required
-                    value={form.area}
-                    onChange={(event) =>
-                      update("area", event.target.value)
-                    }
-                  >
-                    <option
-                      value=""
-                      className="bg-[#172837]"
-                    >
-                      {c.choose}
-                    </option>
-
-                    {c.areas.map((area, index) => (
                       <option
-                        key={index}
-                        value={String(index)}
+                        value=""
                         className="bg-[#172837]"
                       >
-                        {area}
+                        {c.choose}
                       </option>
-                    ))}
-                  </select>
+
+                      {c.areas.map((area, index) => (
+                        <option
+                          key={index}
+                          value={String(index)}
+                          className="bg-[#172837]"
+                        >
+                          {area}
+                        </option>
+                      ))}
+                    </select>
+                  </Field>
+                </div>
+
+                <Field
+                  label={c.portfolio}
+                  hint={c.portfolioHint}
+                >
+                  <input
+                    className={inputClass}
+                    type="url"
+                    placeholder="https://"
+                    maxLength={1000}
+                    dir="ltr"
+                    value={form.portfolio}
+                    onChange={(event) =>
+                      update("portfolio", event.target.value)
+                    }
+                  />
                 </Field>
-              </div>
 
-              <Field
-                label={c.portfolio}
-                hint={c.portfolioHint}
-              >
-                <input
-                  className={inputClass}
-                  type="url"
-                  placeholder="https://"
-                  maxLength={1000}
-                  dir="ltr"
-                  value={form.portfolio}
-                  onChange={(event) =>
-                    update("portfolio", event.target.value)
-                  }
-                />
-              </Field>
+                <Field label={c.about}>
+                  <textarea
+                    className={`${inputClass} min-h-[145px] resize-y`}
+                    rows={5}
+                    maxLength={5000}
+                    placeholder={c.aboutPlaceholder}
+                    value={form.about}
+                    onChange={(event) =>
+                      update("about", event.target.value)
+                    }
+                  />
+                </Field>
 
-              <Field label={c.about}>
-                <textarea
-                  className={`${inputClass} min-h-[145px] resize-y`}
-                  rows={5}
-                  maxLength={5000}
-                  placeholder={c.aboutPlaceholder}
-                  value={form.about}
-                  onChange={(event) =>
-                    update("about", event.target.value)
-                  }
-                />
-              </Field>
+              </fieldset>
+
+              <p role="status" className="text-sm text-white/85 empty:hidden">{message}</p>
 
               {error && (
                 <p
@@ -562,61 +402,12 @@ export default function CareersPage() {
 
               <button
                 type="submit"
+                disabled={sending}
                 className="flex min-h-12 w-full items-center justify-center rounded-xl bg-[#FF6A1F] px-6 py-3 text-sm font-semibold text-[#101C2A] transition-colors hover:bg-[#FF874A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                {c.prepare}
+                {sending ? c.sending : c.submit}
               </button>
             </form>
-
-            {/* APPLICATION PREVIEW */}
-            {message && (
-              <div className="mt-8 border-t border-white/10 pt-7">
-                <h3 className="text-lg font-semibold">
-                  {c.preview}
-                </h3>
-
-                <pre
-                  dir={isRTL ? "rtl" : "ltr"}
-                  className="mt-4 whitespace-pre-wrap break-words rounded-xl border border-white/10 bg-[#101C2A] p-4 font-[inherit] text-sm leading-8 text-white/80"
-                >
-                  {message}
-                </pre>
-
-                <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                  <button
-                    type="button"
-                    onClick={copyApplication}
-                    className="min-h-12 rounded-xl border border-white/20 px-5 py-3 text-sm font-semibold hover:border-[#FF6A1F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF6A1F]"
-                  >
-                    {copyStatus === "success"
-                      ? c.copied
-                      : c.copy}
-                  </button>
-
-                  <a
-                    href={emailLink}
-                    className="flex min-h-12 items-center justify-center rounded-xl bg-[#FF6A1F] px-5 py-3 text-center text-sm font-semibold text-[#101C2A] hover:bg-[#FF874A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-                  >
-                    {c.openEmail}
-                  </a>
-                </div>
-
-                <p
-                  role="status"
-                  aria-live="polite"
-                  className="mt-3 text-xs text-white/70"
-                >
-                  {copyStatus === "error"
-                    ? c.copyFailed
-                    : ""}
-                </p>
-
-                <p className="mt-4 text-xs leading-7 text-white/60">
-                  {c.emailNote}{" "}
-                  <a href={`mailto:${HR_EMAIL}`} dir="ltr" className="underline">{HR_EMAIL}</a>.
-                </p>
-              </div>
-            )}
           </div>
         </div>
       </section>
