@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { useLocale } from "@/components/shared/LocaleProvider";
-import { site } from "@/data/site";
+const HR_EMAIL = "hr@sail-ksa.com";
 
 const content = {
   ar: {
@@ -38,7 +38,7 @@ const content = {
 
     formTitle: "عرّفنا بنفسك.",
     formDescription:
-      "أكمل بياناتك لتجهيز رسالة التقديم، ثم يمكنك نسخها وإرسالها إلى فريق سيل عبر واتساب.",
+      "أكمل بياناتك لتجهيز طلب التقديم وإرساله بالبريد الإلكتروني إلى فريق الموارد البشرية.",
 
     name: "الاسم الكامل",
     email: "البريد الإلكتروني",
@@ -61,9 +61,9 @@ const content = {
     copyFailed:
       "تعذّر نسخ الرسالة. يُرجى تحديد النص ونسخه يدويًا.",
 
-    whatsapp: "فتح واتساب الشركة",
-    whatsappNote:
-      "بعد فتح واتساب، الصق الرسالة واضغط على إرسال. فتح واتساب لا يعني إرسال طلب التقديم تلقائيًا.",
+    openEmail: "فتح رسالة التقديم في البريد",
+    emailNote:
+      "تُفتح الرسالة جاهزة في تطبيق البريد. اضغط على «إرسال» هناك، أو انسخ الرسالة وأرسلها إلى",
 
     required:
       "يُرجى إدخال الاسم والبريد الإلكتروني ورقم الجوال واختيار المجال المهني.",
@@ -113,7 +113,7 @@ const content = {
 
     formTitle: "Tell us about yourself.",
     formDescription:
-      "Complete the details below to prepare a message you can copy and send to SAIL via WhatsApp.",
+      "Complete the form to prepare an email application for SAIL’s HR team.",
 
     name: "Full name",
     email: "Email address",
@@ -136,9 +136,9 @@ const content = {
     copyFailed:
       "Copy failed. Please select and copy the message manually.",
 
-    whatsapp: "Open company WhatsApp",
-    whatsappNote:
-      "Paste the message into WhatsApp and press Send yourself. Opening WhatsApp does not submit your application.",
+    openEmail: "Open application email",
+    emailNote:
+      "A draft opens in your email app. Press Send there, or copy the message and email it to",
 
     required:
       "Please enter your name, email, phone number and field.",
@@ -267,6 +267,9 @@ export default function CareersPage() {
     setError("");
     setCopyStatus("");
   };
+
+  const emailSubject = `${c.messageHeading} — ${type === "career" ? c.career : c.internship}`;
+  const emailLink = `mailto:${HR_EMAIL}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(message.replace(/\n/g, "\r\n"))}`;
 
   const copyApplication = async () => {
     try {
@@ -591,12 +594,10 @@ export default function CareersPage() {
                   </button>
 
                   <a
-                    href={site.social.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={emailLink}
                     className="flex min-h-12 items-center justify-center rounded-xl bg-[#FF6A1F] px-5 py-3 text-center text-sm font-semibold text-[#101C2A] hover:bg-[#FF874A] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                   >
-                    {c.whatsapp}
+                    {c.openEmail}
                   </a>
                 </div>
 
@@ -611,7 +612,8 @@ export default function CareersPage() {
                 </p>
 
                 <p className="mt-4 text-xs leading-7 text-white/60">
-                  {c.whatsappNote}
+                  {c.emailNote}{" "}
+                  <a href={`mailto:${HR_EMAIL}`} dir="ltr" className="underline">{HR_EMAIL}</a>.
                 </p>
               </div>
             )}
