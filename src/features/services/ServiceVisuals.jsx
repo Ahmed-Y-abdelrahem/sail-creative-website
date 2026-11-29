@@ -414,15 +414,15 @@ export function SoftwareDevelopmentVisual() {
     <ThreeImageCollage
       images={[
         {
-          src: "/images/software-development/dashboard.png",
+          src: "/images/software-development/dashboard.webp",
           alt: "Software dashboard",
         },
         {
-          src: "/images/software-development/web-app.png",
+          src: "/images/software-development/web-app.webp",
           alt: "Web application",
         },
         {
-          src: "/images/software-development/mobile-app.png",
+          src: "/images/software-development/mobile-app.webp",
           alt: "Mobile application",
         },
       ]}
@@ -440,15 +440,15 @@ export function SoftwareTestingVisual() {
     <ThreeImageCollage
       images={[
         {
-          src: "/images/software-testing/testing-dashboard.png",
+          src: "/images/software-testing/testing-dashboard.webp",
           alt: "Software testing dashboard",
         },
         {
-          src: "/images/software-testing/performance.png",
+          src: "/images/software-testing/performance.webp",
           alt: "Performance testing",
         },
         {
-          src: "/images/software-testing/mobile-testing.png",
+          src: "/images/software-testing/mobile-testing.webp",
           alt: "Responsive testing",
         },
       ]}
@@ -467,15 +467,15 @@ export function SearchVisual() {
     <ThreeImageCollage
       images={[
         {
-          src: "/images/seo/seo-dashboard.png",
+          src: "/images/seo/seo-dashboard.webp",
           alt: "SEO performance dashboard",
         },
         {
-          src: "/images/seo/search-analytics.png",
+          src: "/images/seo/search-analytics.webp",
           alt: "Search analytics",
         },
         {
-          src: "/images/seo/ai-search.png",
+          src: "/images/seo/ai-search.webp",
           alt: "AI search optimization",
         },
       ]}
@@ -493,15 +493,15 @@ export function ConsultingVisual() {
     <ThreeImageCollage
       images={[
         {
-          src: "/images/consulting/strategy-workshop.png",
+          src: "/images/consulting/strategy-workshop.webp",
           alt: "Business strategy workshop",
         },
         {
-          src: "/images/consulting/team-training.png",
+          src: "/images/consulting/team-training.webp",
           alt: "Team training session",
         },
         {
-          src: "/images/consulting/business-planning.png",
+          src: "/images/consulting/business-planning.webp",
           alt: "Business planning",
         },
       ]}

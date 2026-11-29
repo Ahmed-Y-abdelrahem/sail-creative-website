@@ -32,8 +32,8 @@ const nextConfig = {
   poweredByHeader: false,
 
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [420, 640, 828, 1080, 1440, 1920, 2560],
+    // Serve the compressed assets in public without runtime transformations.
+    unoptimized: true,
   },
 
   async redirects() {
