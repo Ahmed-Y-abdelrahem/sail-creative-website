@@ -154,11 +154,11 @@ const portfolio = [
       "#af8226",
       "#f9f2e0",
     ],
-    cover: M("fayya/board"),
+    cover: M("fayya/identity-board"),
     media: [
       {
         type: "board",
-        img: M("fayya/board"),
+        img: M("fayya/identity-board"),
       },
       {
         type: "strips",
@@ -226,11 +226,11 @@ const portfolio = [
       "#796f48",
       "#877c50",
     ],
-    cover: M("manafesh/board"),
+    cover: M("manafesh/identity-board"),
     media: [
       {
         type: "board",
-        img: M("manafesh/board"),
+        img: M("manafesh/identity-board"),
       },
       {
         type: "collage",

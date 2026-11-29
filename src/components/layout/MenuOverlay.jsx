@@ -33,11 +33,11 @@ const teasers = {
     alt: "Shavery & Co. logo",
   },
   work: {
-    img: M("fayya/board"),
+    img: M("fayya/identity-board"),
     alt: "Fayya identity board",
   },
   caseStudies: {
-    img: M("fayya/board"),
+    img: M("fayya/identity-board"),
     alt: "Fayya case study",
   },
   careers: {
