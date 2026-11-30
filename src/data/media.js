@@ -1,5 +1,13 @@
 // Portfolio and campaign exports. Dimensions describe the files in public/work.
 const raw = {
+  'fayya/guideline-artwork': [2560, 838],
+  'manafesh/guideline-patterns': [2560, 1440],
+  'shavery/guideline-packaging': [2560, 1440],
+  'shavery/guideline-stationery': [2560, 1440],
+  'shavery/guideline-cover': [2560, 1440],
+  'tawlead/guideline-stationery': [2560, 1440],
+  'tawlead/guideline-app': [2560, 1440],
+  'tawlead/guideline-cover': [2560, 1440],
   '88-port/bottom': [2000, 364],
   '88-port/top': [2000, 355],
   'afya/board': [1559, 816],

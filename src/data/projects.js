@@ -41,12 +41,14 @@ const portfolio = [
       accent: "#ff5b04",
     },
     swatches: ["#15222b", "#065055", "#ff5b04", "#e3edef"],
-    cover: M("tawlead/board"),
+    cover: M("tawlead/guideline-cover"),
     media: [
       {
         type: "board",
-        img: M("tawlead/board"),
+        img: M("tawlead/guideline-cover"),
       },
+      { type: "board", img: M("tawlead/guideline-stationery") },
+      { type: "board", img: M("tawlead/guideline-app") },
       {
         type: "collage",
         imgs: [
@@ -103,12 +105,14 @@ const portfolio = [
       "#d39956",
       "#ebcfaa",
     ],
-    cover: M("shavery/board"),
+    cover: M("shavery/guideline-cover"),
     media: [
       {
         type: "board",
-        img: M("shavery/board"),
+        img: M("shavery/guideline-cover"),
       },
+      { type: "board", img: M("shavery/guideline-packaging") },
+      { type: "board", img: M("shavery/guideline-stationery") },
       {
         type: "film",
         rows: film("shavery"),
@@ -161,6 +165,7 @@ const portfolio = [
         type: "board",
         img: M("fayya/identity-board"),
       },
+      { type: "board", img: M("fayya/guideline-artwork") },
       {
         type: "strips",
         imgs: cols("fayya"),
@@ -233,6 +238,7 @@ const portfolio = [
         type: "board",
         img: M("manafesh/identity-board"),
       },
+      { type: "board", img: M("manafesh/guideline-patterns") },
       {
         type: "collage",
         imgs: [
