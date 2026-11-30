@@ -16,30 +16,10 @@ import ProjectVisual from "@/components/shared/ProjectVisual";
 import { useLocale } from "@/components/shared/LocaleProvider";
 
 export default function CaseHero({ project }) {
-  const { x, t, href, isRTL } = useLocale();
-
-  const visualRef = useRef(null);
-  const reduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: visualRef,
-    offset: ["start end", "start 0.15"],
-  });
-
-  const scale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [0.8, 1]
-  );
-
-  const hasVisual = project.layout !== "strips";
+  const { x, t, href } = useLocale();
 
   const projectName = x(project.name);
   const projectWork = x(project.work);
-
-  const visualAlt = isRTL
-    ? `صورة من أعمال مشروع ${projectName} — ${projectWork}`
-    : `${projectName} — ${projectWork} project showcase`;
 
   return (
     <header
@@ -69,21 +49,7 @@ export default function CaseHero({ project }) {
           </p>
         </div>
 
-        <h1
-          className="
-            display
-            mt-14
-            max-w-full
-            break-words
-            text-[clamp(3rem,14vw,6rem)]
-            leading-[1.05]
-            sm:text-[clamp(4rem,8vw,7rem)]
-            sm:leading-[1.1]
-            lg:mt-16
-            lg:max-w-6xl
-            lg:text-[clamp(4.5rem,6vw,7.5rem)]
-          "
-        >
+        <h1 className="display page-heading mt-14 max-w-6xl break-words leading-[1.15] lg:mt-16">
           <RevealText
             text={projectName}
             immediate
@@ -96,22 +62,44 @@ export default function CaseHero({ project }) {
         />
       </div>
 
-      {hasVisual && (
-        <motion.div
-          ref={visualRef}
-          style={{
-            scale: reduceMotion ? 1 : scale,
-          }}
-          className="mx-auto mt-16 w-full origin-top px-[var(--pad)] sm:mt-24"
-        >
-          <ProjectVisual
-            project={project}
-            alt={visualAlt}
-            sizes="(min-width:1024px) 90vw, 100vw"
-            priority
-          />
-        </motion.div>
-      )}
     </header>
+  );
+}
+
+export function CaseLeadVisual({ project }) {
+  const { x, isRTL } = useLocale();
+  const visualRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: visualRef,
+    offset: ["start end", "start 0.15"],
+  });
+
+  const scale = useTransform(
+    scrollYProgress,
+    [0, 1],
+    [0.8, 1]
+  );
+
+  const projectName = x(project.name);
+  const projectWork = x(project.work);
+
+  const visualAlt = isRTL
+    ? `صورة من أعمال مشروع ${projectName} — ${projectWork}`
+    : `${projectName} — ${projectWork} project showcase`;
+
+  return (
+    <motion.div
+      ref={visualRef}
+      style={{ scale: reduceMotion ? 1 : scale }}
+      className="mx-auto w-full origin-top px-[var(--pad)]"
+    >
+      <ProjectVisual
+        project={project}
+        alt={visualAlt}
+        sizes="(min-width:1024px) 90vw, 100vw"
+      />
+    </motion.div>
   );
 }

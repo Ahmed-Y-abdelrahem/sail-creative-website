@@ -4,6 +4,7 @@
 import RevealText from "@/components/ui/RevealText";
 import ProjectPreview from "@/components/shared/ProjectPreview";
 import { blocks } from "./CaseMedia";
+import { CaseLeadVisual } from "./CaseHero";
 import { useLocale } from "@/components/shared/LocaleProvider";
 
 export default function CaseBody({
@@ -55,7 +56,7 @@ export default function CaseBody({
 
   const hasOverview = Boolean(x(project.overview).trim());
 
-  // The hero already displays the first board, film, or pano.
+  // The lead visual already displays the first board, film, or pano.
   const rest = (project.media || []).filter(
     (media, index) =>
       !(
@@ -182,6 +183,12 @@ export default function CaseBody({
             ))}
           </ul>
         </section>
+      )}
+
+      {project.layout !== "strips" && (
+        <div className="pb-24 sm:pb-36">
+          <CaseLeadVisual project={project} />
+        </div>
       )}
 
       {rest.length > 0 && (

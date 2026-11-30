@@ -190,6 +190,25 @@ export default function DevelopmentShowcase({
                 </div>
               </div>
             </a>
+            <details className="border-t border-white/15 px-6 sm:px-7">
+              <summary className="cursor-pointer py-4 text-sm font-semibold text-[#6CD4CB]">
+                {isRTL ? "دراسة الحالة" : "Case study"}
+              </summary>
+              <dl className="grid gap-5 pb-6 text-sm leading-relaxed text-white/80">
+                <div>
+                  <dt className="font-semibold">{isRTL ? "التحدي أو المطلوب" : "The Challenge"}</dt>
+                  <dd className="mt-1">{isRTL ? project.challengeAr : project.challenge}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">{isRTL ? "ما قدمته سيل" : "What SAIL Delivered"}</dt>
+                  <dd className="mt-1">{isRTL ? project.approachAr : project.approach}</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold">{isRTL ? "النتيجة" : "The Result"}</dt>
+                  <dd className="mt-1">{isRTL ? project.outcomeAr : project.outcome}</dd>
+                </div>
+              </dl>
+            </details>
           </motion.article>
         ))}
       </div>

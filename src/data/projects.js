@@ -1,3 +1,4 @@
+import { caseStudyCopy } from "./caseStudyCopy";
 
 import { M, campaignGallery, campaignImage } from "./media";
 
@@ -1314,7 +1315,12 @@ const portfolio = [
   },
 ];
 
-export const projects = portfolio.map((project) => {
+export const projects = portfolio.map((item) => {
+  const project = {
+    ...caseStudyCopy[item.slug],
+    solution: item.overview,
+    ...item,
+  };
   const images = campaignGallery(project.slug);
   if (images.length === 0 || project.layout === "strips") return project;
 
