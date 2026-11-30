@@ -41,14 +41,12 @@ const portfolio = [
       accent: "#ff5b04",
     },
     swatches: ["#15222b", "#065055", "#ff5b04", "#e3edef"],
-    cover: M("tawlead/guideline-cover"),
+    cover: M("tawlead/board"),
     media: [
       {
         type: "board",
-        img: M("tawlead/guideline-cover"),
+        img: M("tawlead/board"),
       },
-      { type: "board", img: M("tawlead/guideline-stationery") },
-      { type: "board", img: M("tawlead/guideline-app") },
       {
         type: "collage",
         imgs: [
