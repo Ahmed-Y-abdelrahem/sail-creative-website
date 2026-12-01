@@ -74,7 +74,7 @@ export const services = [
     },
 
     media: [
-      M("tawlead/logo"),
+      M("tawlead/logo-drive"),
       M("frag/manafesh-bag"),
       M("frag/we-one-box"),
     ],
@@ -362,9 +362,9 @@ export const services = [
     },
 
     media: [
-      M("tawlead/phones"),
-      M("tawlead/ios"),
-      M("tawlead/billboard"),
+      M("tawlead/phones-drive"),
+      M("tawlead/ios-drive"),
+      M("tawlead/billboard-drive"),
     ],
 
     direction: "right",

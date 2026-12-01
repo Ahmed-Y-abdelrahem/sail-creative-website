@@ -96,7 +96,7 @@ export function BrandingVisual() {
         className="absolute start-0 top-[6%] w-[58%] rotate-[-3deg] shadow-[0_40px_70px_-30px_rgba(0,0,0,0.7)]"
       >
         <Pic
-          img={M("tawlead/logo")}
+          img={M("tawlead/logo-drive")}
           alt="Tawlead logo"
         />
       </motion.div>
@@ -330,7 +330,7 @@ export function DigitalVisual() {
         </div>
 
         <Pic
-          img={M("tawlead/billboard")}
+          img={M("tawlead/billboard-drive")}
           alt="Tawlead website"
           sizes="34vw"
         />
@@ -342,7 +342,7 @@ export function DigitalVisual() {
       >
         <div className="relative aspect-[9/17] overflow-hidden rounded-[1.1rem]">
           <Image
-            src={M("tawlead/ios").src}
+            src={M("tawlead/ios-drive").src}
             alt="Tawlead on iOS"
             fill
             sizes="14vw"

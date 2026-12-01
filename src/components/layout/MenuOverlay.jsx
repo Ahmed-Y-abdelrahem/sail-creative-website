@@ -21,7 +21,7 @@ import { switchLocalePath } from "@/lib/i18n";
 
 const teasers = {
   home: {
-    img: M("tawlead/board"),
+    img: M("tawlead/board-drive"),
     alt: "Tawlead identity board",
   },
   about: {
@@ -41,7 +41,7 @@ const teasers = {
     alt: "Fayya case study",
   },
   careers: {
-    img: M("tawlead/board"),
+    img: M("tawlead/board-drive"),
     alt: "SAIL Creative work",
   },
   events: {

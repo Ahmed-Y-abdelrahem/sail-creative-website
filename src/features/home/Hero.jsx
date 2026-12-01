@@ -25,7 +25,7 @@ import { ease } from "@/lib/motion";
 const fragments = [
   {
     slug: "tawlead",
-    img: M("tawlead/phones"),
+    img: M("tawlead/phones-drive"),
     alt: { en: "Tawlead identity on a phone mockup", ar: "هوية توليد على نموذج هاتف" },
     className:
       "end-[6%] top-[16%] w-[15vw] min-w-[9rem] max-w-[17rem]",

@@ -41,28 +41,28 @@ const portfolio = [
       accent: "#ff5b04",
     },
     swatches: ["#15222b", "#065055", "#ff5b04", "#e3edef"],
-    cover: M("tawlead/board"),
+    cover: M("tawlead/board-drive"),
     media: [
       {
         type: "board",
-        img: M("tawlead/board"),
+        img: M("tawlead/board-drive"),
       },
       {
         type: "collage",
         imgs: [
-          M("tawlead/billboard"),
-          M("tawlead/phones"),
-          M("tawlead/card"),
-          M("tawlead/ios"),
+          M("tawlead/billboard-drive"),
+          M("tawlead/phones-drive"),
+          M("tawlead/card-drive"),
+          M("tawlead/ios-drive"),
         ],
       },
       {
         type: "collage",
         imgs: [
-          M("tawlead/logo"),
-          M("tawlead/word-dark"),
-          M("tawlead/word-light"),
-          M("tawlead/pattern"),
+          M("tawlead/logo-drive"),
+          M("tawlead/word-dark-drive"),
+          M("tawlead/word-light-drive"),
+          M("tawlead/pattern-drive"),
         ],
       },
     ],
