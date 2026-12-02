@@ -213,3 +213,27 @@ html[data-intro="skip"] .intro { display: none !important; }
 .page-heading { font-size: clamp(2.5rem, 5vw, 4.5rem); }
 .section-heading { font-size: clamp(1.75rem, 3.33vw, 3rem); }
 .project-heading { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sail-consent-banner,
+  .sail-consent-dialog {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 180ms ease, transform 180ms ease,
+      display 180ms allow-discrete, overlay 180ms allow-discrete;
+  }
+
+  .sail-consent-banner[hidden],
+  .sail-consent-dialog:not([open]) {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  @starting-style {
+    .sail-consent-banner:not([hidden]),
+    .sail-consent-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}

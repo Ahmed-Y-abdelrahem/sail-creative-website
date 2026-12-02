@@ -1,4 +1,5 @@
 
+import { CookieSettingsButton } from "@/components/shared/CookieConsent";
 import Image from "next/image";
 import TransitionLink from "./TransitionLink";
 import BackToTop from "@/components/shared/BackToTop";
@@ -525,6 +526,7 @@ export default function Footer({ locale }) {
             {L("footer.rights")}
           </p>
 
+          <CookieSettingsButton isArabic={isArabic} />
           <BackToTop label={L("common.top")} />
         </Container>
       </div>

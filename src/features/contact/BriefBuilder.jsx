@@ -341,10 +341,12 @@ export default function BriefBuilder() {
 
       // Track successful submissions without personal information.
       try {
-        if (typeof window !== "undefined") {
+        if (window.sailTrackingConsent?.analytics || window.sailTrackingConsent?.marketing) {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({
             event: "sail_lead_submit",
+            lead_analytics_consent: window.sailTrackingConsent.analytics ? "granted" : "denied",
+            lead_marketing_consent: window.sailTrackingConsent.marketing ? "granted" : "denied",
             lead_type: "project_inquiry",
             form_id: "sail-contact-form",
             form_location: "contact_page",

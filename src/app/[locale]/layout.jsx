@@ -1,6 +1,6 @@
 
 import { notFound } from "next/navigation";
-import { GoogleTagManager } from "@next/third-parties/google";
+import CookieConsent from "@/components/shared/CookieConsent";
 
 import "@fontsource-variable/bricolage-grotesque/wdth.css";
 import "@fontsource/bricolage-grotesque/latin-800.css";
@@ -26,7 +26,6 @@ import {
 import { site } from "@/data/site";
 import { t } from "@/data/dictionary";
 
-const GTM_ID = "GTM-N4BCQL7B";
 
 export const dynamicParams = false;
 
@@ -127,6 +126,16 @@ export default async function LocaleLayout({
     >
       <head>
         <script
+          id="sail-consent-default"
+          dangerouslySetInnerHTML={{
+            __html: `
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+              window.gtag("consent", "default", { ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied", analytics_storage: "denied", functionality_storage: "denied", personalization_storage: "denied", security_storage: "granted", });
+            `,
+          }}
+        />
+        <script
           dangerouslySetInnerHTML={{
             __html: introSkip,
           }}
@@ -147,6 +156,7 @@ export default async function LocaleLayout({
           <main id="main">{children}</main>
 
           <Footer locale={locale} />
+          <CookieConsent />
         </Providers>
 
         <script
@@ -156,7 +166,6 @@ export default async function LocaleLayout({
           }}
         />
 
-        <GoogleTagManager gtmId={GTM_ID} />
       </body>
     </html>
   );
