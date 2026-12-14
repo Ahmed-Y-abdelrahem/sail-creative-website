@@ -6,18 +6,15 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useSearchParams } from "next/navigation";
 
 import ProjectShowcase from "./ProjectShowcase";
-import DevelopmentShowcase from "./DevelopmentShowcase";
 
 import RevealText from "@/components/ui/RevealText";
 import { useLocale } from "@/components/shared/LocaleProvider";
 
 import { categories } from "@/data/site";
-import { work as developmentProjects } from "@/data/developmentWork";
 
 import { caseStudySectors } from "@/data/caseStudies";
 
-const DEVELOPMENT = "development";
-const serviceFilters = ["all", ...categories, DEVELOPMENT];
+const serviceFilters = ["all", ...categories];
 
 function FilterBar({
   active,
@@ -27,13 +24,7 @@ function FilterBar({
 }) {
   const { t, num, isRTL } = useLocale();
 
-  const label = (category) => {
-    if (category === DEVELOPMENT) {
-      return isRTL ? "البرمجة" : "Development";
-    }
-
-    return t(`filter.${category}`);
-  };
+  const label = (category) => t(`filter.${category}`);
 
   return (
     <div
@@ -228,8 +219,7 @@ export default function WorkExplorer({
   }, []);
 
   const counts = {
-    all: projects.length + developmentProjects.length,
-    [DEVELOPMENT]: developmentProjects.length,
+    all: projects.length,
   };
 
   for (const category of categories) {
@@ -241,12 +231,7 @@ export default function WorkExplorer({
   const creativeProjects = active === "all"
     ? sectorProjects
     : sectorProjects.filter((project) => project.categories.includes(active));
-  const visibleDevelopment = selectedSector
-    ? developmentProjects.filter(({ slug }) => selectedSector.slugs.includes(slug))
-    : active === "all" || active === DEVELOPMENT
-      ? developmentProjects
-      : [];
-  const resultCount = creativeProjects.length + visibleDevelopment.length;
+  const resultCount = creativeProjects.length;
 
   const changeFilters = (category, nextSector) => {
     const url = new URL(window.location.href);
@@ -300,14 +285,6 @@ export default function WorkExplorer({
                     total={resultCount}
                   />
                 ))}
-
-                {visibleDevelopment.length > 0 && (
-                  <DevelopmentShowcase
-                    projects={visibleDevelopment}
-                    startIndex={creativeProjects.length}
-                    total={resultCount}
-                  />
-                )}
               </>
             )}
           </motion.div>

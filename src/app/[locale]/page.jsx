@@ -9,7 +9,6 @@ import MediaReel from "@/features/home/MediaReel";
 import PartnersField from "@/features/home/PartnersField";
 import EventJourney from "@/features/events/EventJourney";
 
-import { work as developmentProjects } from "@/data/developmentWork";
 import { featuredProjects, projects } from "@/data/projects";
 import { services } from "@/data/services";
 
@@ -69,7 +68,7 @@ export default async function HomePage({ params }) {
 
       <SelectedWork projects={featuredProjects} />
 
-      <Intro projectCount={projects.length + developmentProjects.length} />
+      <Intro projectCount={projects.length} />
 
       <MarketingWall />
 
